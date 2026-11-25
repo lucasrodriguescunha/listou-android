@@ -1,0 +1,12 @@
+# Normaliza quebras de linha no repositório (LF), independente do sistema de quem clona
+* text=auto
+
+# Scripts de shell precisam de LF para rodar no Linux/macOS/CI; .bat precisa de CRLF
+gradlew text eol=lf
+*.sh    text eol=lf
+*.bat   text eol=crlf
+
+# Binários
+*.png  binary
+*.webp binary
+*.jar  binary

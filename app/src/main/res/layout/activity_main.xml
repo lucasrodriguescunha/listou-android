@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/txtTituloApp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/margem_padrao"
+        android:layout_marginTop="@dimen/margem_padrao"
+        android:text="@string/titulo_lista"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
+        android:textColor="?attr/colorOnSurface"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Painel de resumo: quanto já está no carrinho, quanto a lista deve custar e o progresso -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardResumo"
+        style="@style/Widget.Material3.CardView.Filled"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/margem_padrao"
+        android:layout_marginTop="@dimen/margem_media"
+        app:cardBackgroundColor="?attr/colorPrimaryContainer"
+        app:cardCornerRadius="@dimen/raio_destaque"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtTituloApp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/margem_padrao">
+
+            <TextView
+                android:id="@+id/txtRotuloGasto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rotulo_gasto"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/txtTotalCarrinho"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/margem_pequena"
+                android:accessibilityLiveRegion="polite"
+                android:fontFeatureSettings="tnum"
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                android:textStyle="bold"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintEnd_toStartOf="@id/txtTotalPrevisto"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtRotuloGasto"
+                tools:text="R$ 39,23" />
+
+            <TextView
+                android:id="@+id/txtRotuloPrevisto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/rotulo_previsto"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/txtTotalPrevisto"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnPrimaryContainer"
+                app:layout_constraintBaseline_toBaselineOf="@id/txtTotalCarrinho"
+                app:layout_constraintEnd_toEndOf="parent"
+                tools:text="R$ 94,04" />
+
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                android:id="@+id/progresso"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margem_media"
+                android:importantForAccessibility="no"
+                app:indicatorColor="?attr/colorPrimary"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/txtTotalCarrinho"
+                app:trackColor="?attr/colorSurfaceContainerLowest"
+                app:trackCornerRadius="4dp"
+                app:trackThickness="8dp"
+                tools:max="6"
+                tools:progress="2" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margem_pequena"
+                android:gravity="center_vertical"
+                android:minHeight="48dp"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/progresso">
+
+                <TextView
+                    android:id="@+id/txtProgresso"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="?attr/colorOnPrimaryContainer"
+                    tools:text="2 de 6 itens no carrinho" />
+
+                <!-- Só aparece quando há algo no carrinho: não disputa atenção no começo da compra -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFinalizar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/margem_pequena"
+                    android:contentDescription="@string/botao_finalizar"
+                    android:text="@string/botao_finalizar_curto"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_carrinho"
+                    tools:visibility="visible" />
+            </LinearLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvItens"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:clipToPadding="false"
+        android:paddingHorizontal="@dimen/margem_padrao"
+        android:paddingBottom="@dimen/margem_padrao"
+        app:layout_constraintBottom_toTopOf="@id/barraAdicionar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cardResumo"
+        tools:itemCount="5"
+        tools:listitem="@layout/item_compra" />
+
+    <!-- Estado vazio: diz o que fazer e aponta para a barra de adicionar -->
+    <LinearLayout
+        android:id="@+id/layoutVazio"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/barraAdicionar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtTituloApp">
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:background="@drawable/fundo_circulo"
+            android:importantForAccessibility="no"
+            android:padding="24dp"
+            app:srcCompat="@drawable/ic_carrinho"
+            app:tint="?attr/colorOnPrimaryContainer" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margem_grande"
+            android:text="@string/titulo_vazia"
+            android:textAppearance="?attr/textAppearanceTitleLarge"
+            android:textColor="?attr/colorOnSurface" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margem_pequena"
+            android:gravity="center"
+            android:text="@string/mensagem_vazia"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+
+    <!--
+        Barra de adição rápida: digitar o nome e tocar em + (ou Enter) já cria o item.
+        O ícone dentro do campo abre o formulário completo com o nome já preenchido.
+        O recuo inferior (barra de navegação ou teclado) é aplicado no código.
+    -->
+    <LinearLayout
+        android:id="@+id/barraAdicionar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorSurfaceContainer"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margem_padrao"
+        android:paddingTop="@dimen/margem_media"
+        android:paddingEnd="@dimen/margem_media"
+        android:paddingBottom="@dimen/margem_media"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilNovoItem"
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:boxBackgroundColor="?attr/colorSurfaceContainerLowest"
+            app:boxCornerRadiusBottomEnd="@dimen/raio_pilula"
+            app:boxCornerRadiusBottomStart="@dimen/raio_pilula"
+            app:boxCornerRadiusTopEnd="@dimen/raio_pilula"
+            app:boxCornerRadiusTopStart="@dimen/raio_pilula"
+            app:endIconContentDescription="@string/descricao_detalhes"
+            app:endIconDrawable="@drawable/ic_detalhes"
+            app:endIconMode="custom"
+            app:hintEnabled="false">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtNovoItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/dica_adicionar"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:maxLines="1"
+                android:paddingStart="20dp"
+                android:paddingEnd="4dp" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAdicionar"
+            style="@style/Widget.Material3.Button.IconButton.Filled"
+            android:layout_width="@dimen/alvo_toque_grande"
+            android:layout_height="@dimen/alvo_toque_grande"
+            android:layout_marginStart="@dimen/margem_pequena"
+            android:contentDescription="@string/descricao_adicionar"
+            app:icon="@drawable/ic_adicionar" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

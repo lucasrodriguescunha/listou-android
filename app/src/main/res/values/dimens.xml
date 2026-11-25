@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tokens de espaçamento e forma. Tamanhos de texto vêm da escala do M3 (?attr/textAppearance*). -->
+<resources>
+    <dimen name="margem_pequena">8dp</dimen>
+    <dimen name="margem_media">12dp</dimen>
+    <dimen name="margem_padrao">16dp</dimen>
+    <dimen name="margem_grande">24dp</dimen>
+
+    <dimen name="raio_item">12dp</dimen>
+    <dimen name="raio_destaque">24dp</dimen>
+    <dimen name="raio_pilula">28dp</dimen>
+
+    <!-- Alvo de toque confortável para usar com uma mão, empurrando o carrinho -->
+    <dimen name="alvo_toque_grande">56dp</dimen>
+</resources>

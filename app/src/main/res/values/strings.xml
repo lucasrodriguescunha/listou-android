@@ -1,0 +1,115 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt">
+    <string name="app_name">Listou</string>
+
+    <!-- Tela da lista -->
+    <string name="titulo_lista">Lista de compras</string>
+    <string name="rotulo_gasto">No carrinho</string>
+    <string name="rotulo_previsto">Previsto</string>
+    <plurals name="progresso_itens">
+        <item quantity="one">%1$d de %2$d item no carrinho</item>
+        <item quantity="many">%1$d de %2$d itens no carrinho</item>
+        <item quantity="other">%1$d de %2$d itens no carrinho</item>
+    </plurals>
+    <string name="progresso_completo">Tudo no carrinho! É só finalizar.</string>
+    <string name="botao_finalizar">Finalizar compra</string>
+    <string name="titulo_vazia">Sua lista está vazia</string>
+    <string name="mensagem_vazia">Escreva o nome de um produto no campo abaixo e toque em +.</string>
+    <string name="dica_adicionar">Adicionar item</string>
+    <string name="descricao_adicionar">Adicionar item</string>
+    <string name="descricao_detalhes">Adicionar com detalhes</string>
+
+    <!-- Seções da lista -->
+    <string name="secao_carrinho">No carrinho</string>
+    <string name="sem_categoria">Sem categoria</string>
+    <plurals name="descricao_secao">
+        <item quantity="one">%1$s, %2$d item</item>
+        <item quantity="many">%1$s, %2$d itens</item>
+        <item quantity="other">%1$s, %2$d itens</item>
+    </plurals>
+    <string name="contagem_secao" translatable="false">%1$d</string>
+    <string name="estado_recolhido">Recolhido</string>
+    <string name="estado_expandido">Expandido</string>
+
+    <!-- Item da lista -->
+    <string name="quantidade_unidade">%1$s %2$s</string>
+    <string name="quantidade_preco">%1$s %2$s · %3$s/%2$s</string>
+    <string name="descricao_no_carrinho">%1$s no carrinho</string>
+
+    <!-- Avisos rápidos (Snackbar) -->
+    <string name="item_no_carrinho">%1$s foi para o carrinho</string>
+    <string name="acao_informar_preco">Informar preço</string>
+    <string name="item_removido">Removido da lista: %1$s</string>
+    <string name="acao_desfazer">Desfazer</string>
+    <string name="compra_finalizada">Compra finalizada: %1$s</string>
+
+    <!-- Informar preço -->
+    <string name="titulo_preco">Quanto custou?</string>
+    <string name="mensagem_preco">%1$s · %2$s %3$s</string>
+    <string name="botao_agora_nao">Agora não</string>
+
+    <!-- Excluir -->
+    <string name="titulo_excluir">Excluir item?</string>
+    <string name="mensagem_excluir">\"%1$s\" será removido da lista.</string>
+    <string name="botao_excluir">Excluir</string>
+    <string name="item_excluido">Item excluído</string>
+
+    <!-- Finalizar compra -->
+    <string name="titulo_finalizar">Finalizar compra?</string>
+    <plurals name="mensagem_finalizar">
+        <item quantity="one">%1$d item do carrinho (%2$s) sai da lista. Os que faltam continuam para a próxima compra.</item>
+        <item quantity="many">Os %1$d itens do carrinho (%2$s) saem da lista. Os que faltam continuam para a próxima compra.</item>
+        <item quantity="other">Os %1$d itens do carrinho (%2$s) saem da lista. Os que faltam continuam para a próxima compra.</item>
+    </plurals>
+    <string name="botao_finalizar_curto">Finalizar</string>
+
+    <!-- Formulário -->
+    <string name="titulo_novo">Novo item</string>
+    <string name="titulo_editar">Editar item</string>
+    <string name="descricao_fechar">Fechar</string>
+    <string name="dica_nome">Produto</string>
+    <string name="dica_quantidade">Quantidade</string>
+    <string name="descricao_menos">Diminuir quantidade</string>
+    <string name="descricao_mais">Aumentar quantidade</string>
+    <string name="rotulo_unidade">Unidade</string>
+    <string name="dica_preco">Preço por %1$s (opcional)</string>
+    <string name="dica_preco_dialogo">Preço por %1$s</string>
+    <string name="subtotal_previsto">Subtotal: %1$s</string>
+    <string name="prefixo_reais">R$ </string>
+    <string name="dica_categoria">Categoria (opcional)</string>
+    <string name="rotulo_ja_no_carrinho">Já está no carrinho</string>
+    <string name="botao_salvar">Salvar</string>
+    <string name="botao_cancelar">Cancelar</string>
+    <string name="erro_obrigatorio">Informe o nome do produto</string>
+    <string name="erro_quantidade">Informe uma quantidade maior que zero</string>
+    <string name="erro_preco">Informe um preço válido, como 4,50</string>
+    <string name="item_salvo">Item salvo</string>
+
+    <!-- Unidades: o texto do chip é o que fica gravado no banco -->
+    <string name="unidade_un" translatable="false">un</string>
+    <string name="unidade_kg" translatable="false">kg</string>
+    <string name="unidade_l" translatable="false">L</string>
+    <string name="unidade_pct" translatable="false">pct</string>
+    <string name="unidade_cx" translatable="false">cx</string>
+    <string name="unidade_dz" translatable="false">dz</string>
+
+    <!-- Nome da unidade usado em "Preço por ..." -->
+    <string name="nome_un">unidade</string>
+    <string name="nome_kg">kg</string>
+    <string name="nome_l">litro</string>
+    <string name="nome_pct">pacote</string>
+    <string name="nome_cx">caixa</string>
+    <string name="nome_dz">dúzia</string>
+
+    <!-- Sugestões do campo de categoria: o usuário também pode digitar outra -->
+    <string-array name="categorias">
+        <item>Hortifrúti</item>
+        <item>Padaria</item>
+        <item>Açougue</item>
+        <item>Laticínios</item>
+        <item>Mercearia</item>
+        <item>Bebidas</item>
+        <item>Congelados</item>
+        <item>Limpeza</item>
+        <item>Higiene</item>
+    </string-array>
+</resources>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Tokens de cor do Material 3 (modo claro).
+    Os nomes seguem o padrão do Material Theme Builder (md_theme_*): para mudar a paleta,
+    gere um esquema novo na ferramenta e substitua os valores aqui e em values-night/colors.xml.
+    O tema (themes.xml) só liga cada papel (colorPrimary, colorSurface...) ao token.
+-->
+<resources>
+    <!-- Primária: verde (marca, ações principais, progresso) -->
+    <color name="md_theme_primary">#FF2E7D32</color>
+    <color name="md_theme_onPrimary">#FFFFFFFF</color>
+    <color name="md_theme_primaryContainer">#FFC6F0C1</color>
+    <color name="md_theme_onPrimaryContainer">#FF002204</color>
+
+    <!-- Secundária: verde acinzentado (chips selecionados, contadores) -->
+    <color name="md_theme_secondary">#FF52634F</color>
+    <color name="md_theme_onSecondary">#FFFFFFFF</color>
+    <color name="md_theme_secondaryContainer">#FFD5E8CF</color>
+    <color name="md_theme_onSecondaryContainer">#FF101F0F</color>
+
+    <!-- Terciária: âmbar (destaques de contraste) -->
+    <color name="md_theme_tertiary">#FF8B5000</color>
+    <color name="md_theme_onTertiary">#FFFFFFFF</color>
+    <color name="md_theme_tertiaryContainer">#FFFFDCBE</color>
+    <color name="md_theme_onTertiaryContainer">#FF2D1600</color>
+
+    <!-- Neutras: superfícies levemente esverdeadas, coerentes com a primária -->
+    <color name="md_theme_background">#FFF7FBF1</color>
+    <color name="md_theme_onBackground">#FF181D17</color>
+    <color name="md_theme_surface">#FFF7FBF1</color>
+    <color name="md_theme_onSurface">#FF181D17</color>
+    <color name="md_theme_surfaceVariant">#FFDEE5D9</color>
+    <color name="md_theme_onSurfaceVariant">#FF424940</color>
+    <color name="md_theme_outline">#FF72796F</color>
+    <color name="md_theme_outlineVariant">#FFC2C9BD</color>
+    <color name="md_theme_inverseSurface">#FF2D322B</color>
+    <color name="md_theme_inverseOnSurface">#FFEEF2E8</color>
+    <color name="md_theme_inversePrimary">#FF9AD894</color>
+    <color name="md_theme_surfaceDim">#FFD7DBD2</color>
+    <color name="md_theme_surfaceBright">#FFF7FBF1</color>
+    <color name="md_theme_surfaceContainerLowest">#FFFFFFFF</color>
+    <color name="md_theme_surfaceContainerLow">#FFF1F5EB</color>
+    <color name="md_theme_surfaceContainer">#FFEBEFE5</color>
+    <color name="md_theme_surfaceContainerHigh">#FFE5EAE0</color>
+    <color name="md_theme_surfaceContainerHighest">#FFE0E4DA</color>
+</resources>

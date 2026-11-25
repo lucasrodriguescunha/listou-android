@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tokens de cor do Material 3 (modo escuro). Mesmos nomes de values/colors.xml. -->
+<resources>
+    <color name="md_theme_primary">#FF9AD894</color>
+    <color name="md_theme_onPrimary">#FF003909</color>
+    <color name="md_theme_primaryContainer">#FF1B5E20</color>
+    <color name="md_theme_onPrimaryContainer">#FFC6F0C1</color>
+
+    <color name="md_theme_secondary">#FFB9CCB4</color>
+    <color name="md_theme_onSecondary">#FF253423</color>
+    <color name="md_theme_secondaryContainer">#FF3B4B38</color>
+    <color name="md_theme_onSecondaryContainer">#FFD5E8CF</color>
+
+    <color name="md_theme_tertiary">#FFFFB870</color>
+    <color name="md_theme_onTertiary">#FF4A2800</color>
+    <color name="md_theme_tertiaryContainer">#FF693C00</color>
+    <color name="md_theme_onTertiaryContainer">#FFFFDCBE</color>
+
+    <color name="md_theme_background">#FF10140F</color>
+    <color name="md_theme_onBackground">#FFE0E4DA</color>
+    <color name="md_theme_surface">#FF10140F</color>
+    <color name="md_theme_onSurface">#FFE0E4DA</color>
+    <color name="md_theme_surfaceVariant">#FF424940</color>
+    <color name="md_theme_onSurfaceVariant">#FFC2C9BD</color>
+    <color name="md_theme_outline">#FF8C9388</color>
+    <color name="md_theme_outlineVariant">#FF424940</color>
+    <color name="md_theme_inverseSurface">#FFE0E4DA</color>
+    <color name="md_theme_inverseOnSurface">#FF2D322B</color>
+    <color name="md_theme_inversePrimary">#FF1B5E20</color>
+    <color name="md_theme_surfaceDim">#FF10140F</color>
+    <color name="md_theme_surfaceBright">#FF363A34</color>
+    <color name="md_theme_surfaceContainerLowest">#FF0B0F0A</color>
+    <color name="md_theme_surfaceContainerLow">#FF181D17</color>
+    <color name="md_theme_surfaceContainer">#FF1C211B</color>
+    <color name="md_theme_surfaceContainerHigh">#FF272B25</color>
+    <color name="md_theme_surfaceContainerHighest">#FF323630</color>
+</resources>

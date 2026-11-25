@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".FormItemActivity">
+
+    <!-- Fechar (X) descarta; a lixeira só aparece na edição -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:menu="@menu/menu_form_item"
+        app:navigationContentDescription="@string/descricao_fechar"
+        app:navigationIcon="@drawable/ic_fechar"
+        app:title="@string/titulo_novo" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/margem_padrao"
+            android:paddingBottom="@dimen/margem_padrao">
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilNome"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margem_pequena"
+                android:hint="@string/dica_nome">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtNome"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Quantidade com − e +: dá para ajustar com uma mão, sem abrir o teclado -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margem_media"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMenos"
+                    style="@style/Widget.Material3.Button.IconButton.Outlined"
+                    android:layout_width="@dimen/alvo_toque_grande"
+                    android:layout_height="@dimen/alvo_toque_grande"
+                    android:contentDescription="@string/descricao_menos"
+                    app:icon="@drawable/ic_remover" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilQuantidade"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/margem_pequena"
+                    android:layout_weight="1"
+                    android:hint="@string/dica_quantidade">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/edtQuantidade"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:digits="0123456789,."
+                        android:importantForAutofill="no"
+                        android:inputType="numberDecimal"
+                        android:maxLength="7" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMais"
+                    style="@style/Widget.Material3.Button.IconButton.Outlined"
+                    android:layout_width="@dimen/alvo_toque_grande"
+                    android:layout_height="@dimen/alvo_toque_grande"
+                    android:contentDescription="@string/descricao_mais"
+                    app:icon="@drawable/ic_adicionar" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/txtRotuloUnidade"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margem_padrao"
+                android:text="@string/rotulo_unidade"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="?attr/colorOnSurfaceVariant" />
+
+            <!-- Um chip por unidade: só um pode ficar marcado, e sempre há um marcado -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/grpUnidade"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:checkedChip="@id/chipUn"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipUn"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/unidade_un" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipKg"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/unidade_kg" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipL"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/unidade_l" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipPct"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/unidade_pct" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipCx"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/unidade_cx" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipDz"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/unidade_dz" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <!-- A dica muda com a unidade ("Preço por kg") e o subtotal aparece embaixo -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilPreco"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margem_media"
+                app:prefixText="@string/prefixo_reais">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/edtPreco"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:digits="0123456789,."
+                    android:importantForAutofill="no"
+                    android:inputType="numberDecimal"
+                    android:maxLength="9" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Campo com sugestões: a setinha abre a lista, mas dá para digitar outra categoria -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilCategoria"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margem_media"
+                android:hint="@string/dica_categoria">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/actCategoria"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:completionThreshold="1"
+                    android:inputType="textCapSentences"
+                    app:simpleItems="@array/categorias" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/swtNoCarrinho"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margem_media"
+                android:minHeight="48dp"
+                android:text="@string/rotulo_ja_no_carrinho"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Salvar embaixo, ao alcance do polegar -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSalvar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/alvo_toque_grande"
+        android:layout_margin="@dimen/margem_padrao"
+        android:text="@string/botao_salvar" />
+</LinearLayout>
